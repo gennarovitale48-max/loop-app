@@ -1,83 +1,419 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
+
 <html lang="it">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest">
-<title>LOOP — Your object. Your opportunity.</title>
-<style>
-:root{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#f5f7fb;background:#0d1422}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 5%,#243d57 0,transparent 35%),#0d1422}.wrap{max-width:760px;margin:auto;padding:22px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:28px;font-weight:850;letter-spacing:5px}.tag{color:#aab8ca;font-size:13px;margin-top:3px}.lang button{background:#202d40;color:#fff;border:1px solid #3c4d63;border-radius:20px;padding:8px 12px}.hero{padding:42px 0 24px}.eyebrow{color:#8edbc3;font-size:12px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.04;margin:12px 0}.hero p{color:#b9c5d5;line-height:1.6}.panel{background:#172337;border:1px solid #2b3b52;border-radius:22px;padding:20px;margin-top:18px;box-shadow:0 16px 40px #0003}.panel h2{margin:0 0 15px;font-size:19px}label{display:block;color:#c5d0df;font-size:13px;margin:14px 0 7px}input[type=text],select{width:100%;padding:14px;border-radius:12px;border:1px solid #40516a;background:#0f1a2a;color:#fff;font-size:16px}input[type=file]{width:100%;color:#b9c5d5}button.primary{width:100%;padding:15px;border:0;border-radius:13px;background:#8edbc3;color:#102033;font-weight:800;font-size:16px;margin-top:18px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:13px;border:1px solid #40516a;border-radius:12px;background:#101b2c;color:#fff;text-align:left}.choice.active{border-color:#8edbc3;background:#1b3a3b}.preview{max-width:100%;max-height:230px;display:none;border-radius:14px;margin-top:12px}.result{display:none;margin-top:16px;padding:16px;border-radius:14px;background:#20384a;color:#eaf7f4;line-height:1.55}.secondary{width:100%;padding:13px;border:1px solid #8edbc3;border-radius:13px;background:#142b36;color:#baf1df;font-weight:750;font-size:15px;margin-top:12px}.status{font-size:13px;color:#aab8ca;margin-top:10px;line-height:1.5}.predictions{margin:8px 0 0;padding-left:18px}.small{font-size:12px;color:#b9c5d5}.muted{color:#aab8ca;font-size:12px;margin-top:18px}
-</style>
-</head>
-<body><main class="wrap">
-<header class="top"><div><div class="logo">LOOP</div><div class="tag">Your object. Your opportunity.</div></div><div class="lang"><button id="language">EN</button></div></header>
-<section class="hero"><div class="eyebrow" id="eyebrow">DAI UNA NUOVA POSSIBILITÀ AI TUOI OGGETTI</div><h1 id="headline">Ogni oggetto<br>ha un'opportunità.</h1><p id="intro">Fotografa un oggetto e scopri cosa puoi farne: venderlo, ripararlo, riutilizzarlo o regalarlo.</p></section>
-<section class="panel"><h2 id="stepTitle">1. Mostraci il tuo oggetto</h2><label id="photoLabel" for="photo">Scegli una foto</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="preview" class="preview" alt="Anteprima oggetto"><button class="secondary" id="recognize" type="button" disabled>✨ Riconosci l’oggetto dalla foto</button><div class="status" id="aiStatus" aria-live="polite">Carica una foto per attivare il riconoscimento automatico.</div>
-<label id="nameLabel" for="objectName">Come si chiama l'oggetto?</label><input id="objectName" type="text" placeholder="Es. bicicletta, sedia, telefono…">
-<label id="conditionLabel" for="condition">In che condizioni è?</label><select id="condition"><option value="good">Buone condizioni</option><option value="used">Usato, ma funziona</option><option value="broken">Da riparare</option><option value="new">Come nuovo</option></select>
-<label id="actionLabel">Cosa vorresti fare?</label><div class="choices"><button class="choice active" data-action="sell">💶 <span id="sell">Venderlo</span></button><button class="choice" data-action="repair">🛠️ <span id="repair">Ripararlo</span></button><button class="choice" data-action="reuse">♻️ <span id="reuse">Riutilizzarlo</span></button><button class="choice" data-action="give">🎁 <span id="give">Regalarlo</span></button></div>
-<button class="primary" id="go">Scopri le possibilità</button><div class="result" id="result"></div><p class="muted" id="note">Prototipo dimostrativo LOOP · Le funzioni intelligenti e i servizi online saranno aggiunti nelle prossime versioni.</p></section>
-</main><script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#101827">
+
+<title>LOOP – Give objects a new life</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#0d1422;color:#f5f7fb;font-family:Arial,sans-serif}
+
+main{max-width:560px;margin:auto;padding:24px 18px 50px}
+
+header{text-align:center;padding:22px 0}
+
+.logo{font-size:42px;font-weight:900;letter-spacing:7px;color:#75e0bd}
+
+.tag{color:#aab6c9;font-size:14px;margin-top:8px}
+
+.lang{display:flex;justify-content:center;gap:8px;margin:12px}
+
+button,select,input{font:inherit}
+
+button{border:0;border-radius:12px;padding:13px 17px;background:#75e0bd;color:#10201e;font-weight:bold;cursor:pointer}
+
+.lang button{padding:8px 17px;background:#253349;color:white}
+
+.lang button.active{background:#75e0bd;color:#10201e}
+
+.panel{background:#172337;border:1px solid #293b53;border-radius:19px;padding:19px;margin:15px 0}
+
+h2{font-size:19px;margin:0 0 15px}
+
+.muted{color:#aab6c9;font-size:13px;line-height:1.5}
+
+.upload{display:block;text-align:center;border:2px dashed #496078;border-radius:15px;padding:25px 12px;color:#75e0bd;cursor:pointer}
+
+input[type=file]{display:none}
+
+img{max-width:100%;border-radius:14px;margin-top:15px}
+
+input[type=text],input[type=number],select{width:100%;padding:13px;margin:8px 0 14px;background:#0d1728;color:white;border:1px solid #40516a;border-radius:10px}
+
+label{font-size:13px;color:#c5d0df}
+
+.primary{width:100%;margin-top:12px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.actions button{background:#263b50;color:white}
+
+.result{line-height:1.6;color:#e3eaf3;white-space:pre-line}
+
+#status{color:#75e0bd;font-size:13px;margin-top:12px}
+
+footer{text-align:center;color:#718096;font-size:12px;margin-top:30px}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<div class="logo">LOOP</div>
+
+<div class="tag" id="tag">Dai una nuova vita ai tuoi oggetti.</div>
+
+</header>
+
+<div class="lang">
+
+<button id="it" class="active" onclick="setLang('it')">ITALIANO</button>
+
+<button id="en" onclick="setLang('en')">ENGLISH</button>
+
+</div>
+
+<section class="panel">
+
+<h2 id="photoTitle">📸 Fotografa il tuo oggetto</h2>
+
+<label class="upload" for="photo" id="uploadText">Tocca qui per scattare o scegliere una foto</label>
+
+<input id="photo" type="file" accept="image/*" capture="environment">
+
+<img id="preview" hidden>
+
+<button class="primary" id="recognize" onclick="recognize()">RICONOSCI OGGETTO</button>
+
+<div id="status"></div>
+
+</section>
+
+<section class="panel">
+
+<h2 id="detailsTitle">Informazioni sull'oggetto</h2>
+
+<label id="nameLabel">Nome dell'oggetto</label>
+
+<input id="objectName" type="text" placeholder="Es. Scarpe, telefono, bicicletta">
+
+<label id="conditionLabel">Condizioni</label>
+
+<select id="condition">
+
+<option value="excellent">Ottime</option>
+
+<option value="good" selected>Buone</option>
+
+<option value="fair">Usate</option>
+
+<option value="poor">Da riparare</option>
+
+</select>
+
+<label id="priceLabel">Prezzo da nuovo (€)</label>
+
+<input id="originalPrice" type="number" min="0" placeholder="Inserisci il prezzo se lo conosci">
+
+<button class="primary" onclick="estimate()" id="estimateButton">CALCOLA VALORE INDICATIVO</button>
+
+<div id="estimateResult" class="result"></div>
+
+</section>
+
+<section class="panel">
+
+<h2 id="choiceTitle">♻️ Cosa vuoi fare?</h2>
+
+<div class="actions">
+
+<button onclick="advice('sell')" id="sell">💰 Vendere</button>
+
+<button onclick="advice('repair')" id="repair">🔧 Riparare</button>
+
+<button onclick="advice('reuse')" id="reuse">♻️ Riutilizzare</button>
+
+<button onclick="advice('give')" id="give">❤️ Regalare</button>
+
+</div>
+
+<div id="adviceResult" class="result"></div>
+
+</section>
+
+<footer>LOOP · Every object deserves another chance.</footer>
+
+</main>
+
 <script>
-let model=null, loadingModel=false;
-const aiText={it:{ready:"Foto caricata. Tocca «Riconosci l’oggetto dalla foto».",loading:"Sto preparando il riconoscimento… al primo utilizzo può richiedere un po’.",working:"Sto analizzando la foto…",found:"Nome standard suggerito:",alternatives:"Altre categorie possibili:",failed:"Non riesco ad analizzare questa foto. Controlla la connessione e riprova.",noPhoto:"Prima scegli una foto.",modelError:"Il servizio di riconoscimento non è disponibile. Controlla la connessione internet.",note:"Il nome viene uniformato per evitare sinonimi casuali. Se non è preciso, puoi correggerlo manualmente."},en:{ready:"Photo loaded. Tap ‘Recognize object from photo’.",loading:"Preparing image recognition… the first load may take a little while.",working:"Analyzing the photo…",found:"Suggested standard name:",alternatives:"Other possible categories:",failed:"I couldn’t analyze this photo. Check your connection and try again.",noPhoto:"Choose a photo first.",modelError:"Image recognition is unavailable. Check your internet connection.",note:"The name is standardized to avoid random synonyms. If it is not accurate, you can edit it manually."}};
-// Standard labels keep common objects consistent even when the AI returns synonyms.
-const standardObjects=[
- {keys:["flip flop","flip-flop","thong sandal","thongs"],it:"Infradito",en:"Flip-flops"},
- {keys:["sandal"],it:"Sandali",en:"Sandals"},
- {keys:["clog"],it:"Zoccoli",en:"Clogs"},
- {keys:["running shoe","sneaker","athletic shoe","tennis shoe"],it:"Scarpe da ginnastica",en:"Trainers"},
- {keys:[" loafer","loafer"],it:"Mocassini",en:"Loafers"},
- {keys:["boot"],it:"Stivali",en:"Boots"},
- {keys:["bicycle","mountain bike","velocipede"],it:"Bicicletta",en:"Bicycle"},
- {keys:["cellular telephone","mobile phone","smartphone"],it:"Telefono cellulare",en:"Mobile phone"},
- {keys:["laptop","notebook computer"],it:"Computer portatile",en:"Laptop"},
- {keys:["coffee mug","cup"],it:"Tazza",en:"Mug"},
- {keys:["backpack"],it:"Zaino",en:"Backpack"},
- {keys:["handbag","purse"],it:"Borsa",en:"Handbag"},
- {keys:["chair"],it:"Sedia",en:"Chair"},
- {keys:["table"],it:"Tavolo",en:"Table"}
-];
-const translatedObjects=[
- {keys:['person','man','woman','boy','girl'],it:'Persona',en:'Person'},
- {keys:['dog','puppy'],it:'Cane',en:'Dog'}, {keys:['cat','kitten'],it:'Gatto',en:'Cat'},
- {keys:['bird','parrot'],it:'Uccello',en:'Bird'}, {keys:['bottle'],it:'Bottiglia',en:'Bottle'},
- {keys:['water bottle'],it:'Borraccia',en:'Water bottle'}, {keys:['wine bottle'],it:'Bottiglia di vino',en:'Wine bottle'},
- {keys:['book jacket','book'],it:'Libro',en:'Book'}, {keys:['clock'],it:'Orologio',en:'Clock'},
- {keys:['computer keyboard','keyboard'],it:'Tastiera',en:'Keyboard'}, {keys:['mouse'],it:'Mouse',en:'Computer mouse'},
- {keys:['television','tv'],it:'Televisore',en:'Television'}, {keys:['remote control'],it:'Telecomando',en:'Remote control'},
- {keys:['cellular telephone','mobile phone','smartphone'],it:'Telefono cellulare',en:'Mobile phone'},
- {keys:['laptop','notebook computer'],it:'Computer portatile',en:'Laptop'},
- {keys:['desktop computer','monitor'],it:'Computer desktop',en:'Desktop computer'},
- {keys:['coffee mug','cup'],it:'Tazza',en:'Mug'}, {keys:['water jug','pitcher'],it:'Caraffa',en:'Pitcher'},
- {keys:['plate'],it:'Piatto',en:'Plate'}, {keys:['spoon'],it:'Cucchiaio',en:'Spoon'},
- {keys:['fork'],it:'Forchetta',en:'Fork'}, {keys:['knife'],it:'Coltello',en:'Knife'},
- {keys:['bicycle','mountain bike','velocipede'],it:'Bicicletta',en:'Bicycle'},
- {keys:['car wheel','car'],it:'Automobile',en:'Car'}, {keys:['motor scooter','scooter'],it:'Scooter',en:'Scooter'},
- {keys:['backpack'],it:'Zaino',en:'Backpack'}, {keys:['handbag','purse'],it:'Borsa',en:'Handbag'},
- {keys:['chair'],it:'Sedia',en:'Chair'}, {keys:['table'],it:'Tavolo',en:'Table'},
- {keys:['couch','sofa'],it:'Divano',en:'Sofa'}, {keys:['desk'],it:'Scrivania',en:'Desk'},
- {keys:['lamp'],it:'Lampada',en:'Lamp'}, {keys:['vase'],it:'Vaso',en:'Vase'},
- {keys:['umbrella'],it:'Ombrello',en:'Umbrella'}, {keys:['sunglasses','sunglass'],it:'Occhiali da sole',en:'Sunglasses'},
- {keys:['eyeglasses'],it:'Occhiali da vista',en:'Eyeglasses'}, {keys:['watch'],it:'Orologio da polso',en:'Wristwatch'},
- {keys:['shoe shop','running shoe','sneaker','athletic shoe','tennis shoe'],it:'Scarpe da ginnastica',en:'Trainers'},
- {keys:['flip flop','flip-flop','thong sandal','thongs'],it:'Infradito',en:'Flip-flops'},
- {keys:['sandal'],it:'Sandali',en:'Sandals'}, {keys:['clog'],it:'Zoccoli',en:'Clogs'},
- {keys:['boot'],it:'Stivali',en:'Boots'}, {keys:['loafer'],it:'Mocassini',en:'Loafers'},
- {keys:['t-shirt','jersey','sweatshirt'],it:'Maglietta',en:'T-shirt'}, {keys:['jean'],it:'Jeans',en:'Jeans'},
- {keys:['dress'],it:'Vestito',en:'Dress'}, {keys:['coat','jacket'],it:'Giacca',en:'Jacket'},
- {keys:['hat','cap'],it:'Cappello',en:'Hat'}, {keys:['suitcase'],it:'Valigia',en:'Suitcase'},
- {keys:['tool','hammer'],it:'Attrezzo',en:'Tool'}, {keys:['scissors'],it:'Forbici',en:'Scissors'},
- {keys:['toaster'],it:'Tostapane',en:'Toaster'}, {keys:['coffee maker','espresso maker'],it:'Macchina del caffè',en:'Coffee maker'},
- {keys:['vacuum'],it:'Aspirapolvere',en:'Vacuum cleaner'}, {keys:['refrigerator'],it:'Frigorifero',en:'Refrigerator'},
- {keys:['microwave'],it:'Forno a microonde',en:'Microwave'}, {keys:['washing machine'],it:'Lavatrice',en:'Washing machine'},
- {keys:['hair dryer'],it:'Asciugacapelli',en:'Hair dryer'}, {keys:['ball'],it:'Pallone',en:'Ball'},
- {keys:['toy'],it:'Giocattolo',en:'Toy'}, {keys:['plant','houseplant'],it:'Pianta',en:'Plant'},
- {keys:['flower'],it:'Fiore',en:'Flower'}
-];
-function standardizeObject(label){const raw=label.split(',')[0].replace(/_/g,' ').toLowerCase();const all=[...standardObjects,...translatedObjects];const hit=all.find(item=>item.keys.some(k=>raw.includes(k)));return hit?{it:hit.it,en:hit.en}:{it:'Oggetto da identificare',en:'Unidentified object'};}
-let action='sell',english=false;const $=id=>document.getElementById(id);$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';$('recognize').disabled=false;$('aiStatus').textContent=aiText[english?'en':'it'].ready;$('result').style.display='none'}});
-$('recognize').onclick=async()=>{if(!$('photo').files[0]){$('aiStatus').textContent=aiText[english?'en':'it'].noPhoto;return}const t=aiText[english?'en':'it'];$('recognize').disabled=true;$('aiStatus').textContent=t.loading;try{if(!model){if(typeof mobilenet==='undefined')throw new Error('model library unavailable');model=await mobilenet.load()}$('aiStatus').textContent=t.working;const guesses=await model.classify($('preview'),5);if(guesses.length){const normalized=guesses.map(g=>({name:standardizeObject(g.className),probability:g.probability}));const best=normalized[0];$('objectName').value=best.name[english?'en':'it'];const unique=[];normalized.slice(1).forEach(g=>{const label=g.name[english?'en':'it'];if(label!==best.name[english?'en':'it']&&!unique.includes(label))unique.push(label)});const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');$('aiStatus').innerHTML=t.found+' <strong>'+esc(best.name[english?'en':'it'])+'</strong> ('+Math.round(best.probability*100)+'%)'+(unique.length?'<p class="small">'+t.alternatives+'</p><ul class="predictions">'+unique.slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p class="small">'+t.note+'</p>'}else{$('aiStatus').textContent=t.failed}}catch(err){console.error(err);$('aiStatus').textContent=t.modelError}finally{$('recognize').disabled=false}};document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');action=b.dataset.action});
-$('go').onclick=()=>{const name=$('objectName').value.trim();if(!name){$('objectName').focus();$('objectName').placeholder=english?'Enter the object name first':'Scrivi prima il nome dell’oggetto';return}const it={sell:`Per ${name}: puliscilo, fotografa bene ogni dettaglio e confronta oggetti simili prima di fissare il prezzo.`,repair:`Per ${name}: identifica il guasto, chiedi un preventivo e confronta il costo della riparazione con quello di un oggetto sostitutivo.`,reuse:`Per ${name}: pensa a un nuovo utilizzo, verifica sicurezza e condizioni e prova a trasformarlo prima di buttarlo.`,give:`Per ${name}: descrivilo con sincerità, aggiungi foto chiare e proponilo a qualcuno che possa riutilizzarlo.`};const en={sell:`For ${name}: clean it, photograph every detail and compare similar items before setting a price.`,repair:`For ${name}: identify the fault, get a repair estimate and compare the cost with a replacement.`,reuse:`For ${name}: consider a new use, check its safety and condition, and try repurposing it.`,give:`For ${name}: describe it honestly, add clear photos and offer it to someone who can use it.`};$('result').textContent=(english?en:it)[action];$('result').style.display='block'};
-$('language').onclick=()=>{english=!english;$('language').textContent=english?'IT':'EN';$('eyebrow').textContent=english?'GIVE YOUR OBJECT A NEW POSSIBILITY':'DAI UNA NUOVA POSSIBILITÀ AI TUOI OGGETTI';$('headline').innerHTML=english?'Every object<br>has an opportunity.':"Ogni oggetto<br>ha un'opportunità.";$('intro').textContent=english?'Take a photo and explore what you can do: sell it, repair it, reuse it or give it away.':'Fotografa un oggetto e scopri cosa puoi farne: venderlo, ripararlo, riutilizzarlo o regalarlo.';$('stepTitle').textContent=english?'1. Show us your object':'1. Mostraci il tuo oggetto';$('photoLabel').textContent=english?'Choose a photo':'Scegli una foto';$('nameLabel').textContent=english?'What is the object called?':'Come si chiama l’oggetto?';$('objectName').placeholder=english?'e.g. bicycle, chair, phone…':'Es. bicicletta, sedia, telefono…';$('conditionLabel').textContent=english?'What condition is it in?':'In che condizioni è?';$('condition').innerHTML=english?'<option value="good">Good condition</option><option value="used">Used, but working</option><option value="broken">Needs repair</option><option value="new">Like new</option>':'<option value="good">Buone condizioni</option><option value="used">Usato, ma funziona</option><option value="broken">Da riparare</option><option value="new">Come nuovo</option>';$('actionLabel').textContent=english?'What would you like to do?':'Cosa vorresti fare?';$('sell').textContent=english?'Sell it':'Venderlo';$('repair').textContent=english?'Repair it':'Ripararlo';$('reuse').textContent=english?'Reuse it':'Riutilizzarlo';$('give').textContent=english?'Give it away':'Regalarlo';$('go').textContent=english?'Explore possibilities':'Scopri le possibilità';$('note').textContent=english?'LOOP demo prototype · Smart features and online services will be added in future versions.':'Prototipo dimostrativo LOOP · Le funzioni intelligenti e i servizi online saranno aggiunti nelle prossime versioni.'};
-</script></body></html>
+
+let lang='it',model=null,recognized='';
+
+const $=id=>document.getElementById(id);
+
+const words={
+
+it:{
+
+tag:'Dai una nuova vita ai tuoi oggetti.',
+
+photo:'📸 Fotografa il tuo oggetto',
+
+upload:'Tocca qui per scattare o scegliere una foto',
+
+recognize:'RICONOSCI OGGETTO',details:'Informazioni sull’oggetto',
+
+name:'Nome dell’oggetto',condition:'Condizioni',
+
+price:'Prezzo da nuovo (€)',estimate:'CALCOLA VALORE INDICATIVO',
+
+choice:'♻️ Cosa vuoi fare?',sell:'💰 Vendere',repair:'🔧 Riparare',
+
+reuse:'♻️ Riutilizzare',give:'❤️ Regalare',
+
+excellent:'Ottime',good:'Buone',fair:'Usate',poor:'Da riparare',
+
+loading:'Caricamento del riconoscimento…',
+
+ready:'Modello pronto. Ora puoi riconoscere la foto.',
+
+error:'Non riesco a riconoscere questa foto. Inserisci il nome manualmente.',
+
+empty:'Prima inserisci il nome dell’oggetto.',
+
+priceEmpty:'Inserisci il prezzo originale per calcolare una stima.',
+
+estimateText:'Valore indicativo: ',
+
+disclaimer:'Stima orientativa, non basata su quotazioni di mercato in tempo reale.',
+
+sellText:'Puoi preparare un annuncio con foto chiare, descrizione precisa e prezzo competitivo. Valuta piattaforme come eBay, Vinted o Subito.',
+
+repairText:'Controlla il costo della riparazione e confrontalo con il valore dell’oggetto. Se conviene, chiedi un preventivo.',
+
+reuseText:'Prova a dare all’oggetto una seconda funzione. A volte basta una piccola modifica per riutilizzarlo.',
+
+giveText:'Puoi regalarlo a qualcuno che ne ha bisogno oppure donarlo a un’associazione locale.'
+
+},
+
+en:{
+
+tag:'Give your objects a new life.',
+
+photo:'📸 Take a photo of your object',
+
+upload:'Tap here to take or choose a photo',
+
+recognize:'RECOGNIZE OBJECT',details:'Object information',
+
+name:'Object name',condition:'Condition',
+
+price:'Original price (€)',estimate:'CALCULATE ESTIMATED VALUE',
+
+choice:'♻️ What would you like to do?',sell:'💰 Sell',repair:'🔧 Repair',
+
+reuse:'♻️ Reuse',give:'❤️ Give away',
+
+excellent:'Excellent',good:'Good',fair:'Used',poor:'Needs repair',
+
+loading:'Loading object recognition…',
+
+ready:'Model ready. You can now recognize your photo.',
+
+error:'Could not recognize this photo. Enter the name manually.',
+
+empty:'Please enter the object name first.',
+
+priceEmpty:'Enter the original price to calculate an estimate.',
+
+estimateText:'Estimated value: ',
+
+disclaimer:'Indicative estimate, not based on live market prices.',
+
+sellText:'Create a listing with clear photos, an accurate description and a competitive price. Consider eBay, Vinted or local marketplaces.',
+
+repairText:'Compare the repair cost with the object’s value. Ask for a quote before deciding.',
+
+reuseText:'Give the object a second purpose. Sometimes a small change is all it takes.',
+
+giveText:'Give it to someone who needs it or donate it to a local charity.'
+
+}};
+
+function setLang(l){
+
+lang=l;
+
+$('it').classList.toggle('active',l==='it');
+
+$('en').classList.toggle('active',l==='en');
+
+const w=words[l];
+
+$('tag').textContent=w.tag;
+
+$('photoTitle').textContent=w.photo;
+
+$('uploadText').textContent=w.upload;
+
+$('recognize').textContent=w.recognize;
+
+$('detailsTitle').textContent=w.details;
+
+$('nameLabel').textContent=w.name;
+
+$('conditionLabel').textContent=w.condition;
+
+$('priceLabel').textContent=w.price;
+
+$('estimateButton').textContent=w.estimate;
+
+$('choiceTitle').textContent=w.choice;
+
+$('sell').textContent=w.sell;
+
+$('repair').textContent=w.repair;
+
+$('reuse').textContent=w.reuse;
+
+$('give').textContent=w.give;
+
+const opts=$('condition').options;
+
+['excellent','good','fair','poor'].forEach((v,i)=>opts[i].textContent=w[v]);
+
+$('objectName').placeholder=l==='it'?'Es. Scarpe, telefono, bicicletta':'E.g. Shoes, phone, bicycle';
+
+}
+
+$('photo').addEventListener('change',e=>{
+
+const file=e.target.files[0];
+
+if(!file)return;
+
+$('preview').src=URL.createObjectURL(file);
+
+$('preview').hidden=false;
+
+$('status').textContent='';
+
+});
+
+async function recognize(){
+
+const file=$('photo').files[0];
+
+if(!file){$('status').textContent=lang==='it'?'Scegli prima una foto.':'Choose a photo first.';return;}
+
+$('status').textContent=words[lang].loading;
+
+try{
+
+if(!model)model=await mobilenet.load();
+
+const predictions=await model.classify($('preview'));
+
+if(!predictions.length)throw Error();
+
+recognized=predictions[0].className.split(',')[0];
+
+$('objectName').value=translateObject(recognized);
+
+$('status').textContent=(lang==='it'?'Possibile riconoscimento: ':'Possible match: ')+$('objectName').value+' ('+Math.round(predictions[0].probability*100)+'%)';
+
+}catch(e){$('status').textContent=words[lang].error;}
+
+}
+
+function translateObject(s){
+
+const map={
+
+'cellular telephone':'telefono','mobile phone':'telefono','laptop':'computer portatile',
+
+'desktop computer':'computer','bicycle':'bicicletta','mountain bike':'mountain bike',
+
+'sneaker':'scarpe sportive','running shoe':'scarpe sportive','shoe':'scarpa',
+
+'backpack':'zaino','handbag':'borsa','chair':'sedia','table':'tavolo',
+
+'television':'televisore','remote control':'telecomando','watch':'orologio',
+
+'camera':'fotocamera','book':'libro','guitar':'chitarra','coffee mug':'tazza',
+
+'water bottle':'borraccia','sunglasses':'occhiali da sole'
+
+};
+
+if(lang==='en')return s;
+
+const key=Object.keys(map).find(k=>s.toLowerCase().includes(k));
+
+return key?map[key]:s;
+
+}
+
+function estimate(){
+
+const name=$('objectName').value.trim();
+
+const p=parseFloat($('originalPrice').value);
+
+if(!name){$('estimateResult').textContent=words[lang].empty;return;}
+
+if(!p||p<=0){$('estimateResult').textContent=words[lang].priceEmpty;return;}
+
+const factors={excellent:[.55,.75],good:[.35,.55],fair:[.2,.35],poor:[.05,.2]};
+
+const range=factors[$('condition').value];
+
+const low=Math.round(p*range[0]),high=Math.round(p*range[1]);
+
+$('estimateResult').textContent=words[lang].estimateText+low+'–'+high+' €\n'+words[lang].disclaimer;
+
+}
+
+function advice(type){
+
+if(!$('objectName').value.trim()){$('adviceResult').textContent=words[lang].empty;return;}
+
+const w=words[lang];
+
+const key={sell:'sellText',repair:'repairText',reuse:'reuseText',give:'giveText'}[type];
+
+$('adviceResult').textContent=w[key];
+
+}
+
+setLang('it');
+
+</script>
+
+</body>
+
+</html>
