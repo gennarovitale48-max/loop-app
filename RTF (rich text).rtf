@@ -1,0 +1,902 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2907
+\cocoatextscaling1\cocoaplatform1{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 .AppleSystemUIFontMonospaced-Regular;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+\
+
+\f1\fs26 <!DOCTYPE html>
+\f0\fs24 \
+\
+
+\f1\fs26 <html lang="it">
+\f0\fs24 \
+\
+
+\f1\fs26 <head>
+\f0\fs24 \
+\
+
+\f1\fs26 <meta charset="UTF-8">
+\f0\fs24 \
+\
+
+\f1\fs26 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+\f0\fs24 \
+\
+
+\f1\fs26 <meta name="theme-color" content="#101827">
+\f0\fs24 \
+\
+
+\f1\fs26 <title>LOOP - Your object. Your opportunity.</title>
+\f0\fs24 \
+\
+
+\f1\fs26 <link rel="manifest" href="./manifest.webmanifest">
+\f0\fs24 \
+\
+
+\f1\fs26 <style>
+\f0\fs24 \
+\
+
+\f1\fs26 *\{box-sizing:border-box\}
+\f0\fs24 \
+\
+
+\f1\fs26 body\{margin:0;background:#0b1220;color:#f4f7fb;font-family:Arial,sans-serif\}
+\f0\fs24 \
+\
+
+\f1\fs26 main\{max-width:720px;margin:auto;padding:22px 16px\}
+\f0\fs24 \
+\
+
+\f1\fs26 header\{display:flex;justify-content:space-between;align-items:center\}
+\f0\fs24 \
+\
+
+\f1\fs26 .logo\{font-size:30px;font-weight:bold;color:#70e1c1;letter-spacing:4px\}
+\f0\fs24 \
+\
+
+\f1\fs26 button,.btn\{border:0;border-radius:12px;padding:13px 16px;background:#70e1c1;color:#102020;font-weight:bold;cursor:pointer\}
+\f0\fs24 \
+\
+
+\f1\fs26 .secondary\{background:#263b55;color:white\}
+\f0\fs24 \
+\
+
+\f1\fs26 .card\{background:#142237;border:1px solid #30445e;border-radius:18px;padding:18px;margin:16px 0\}
+\f0\fs24 \
+\
+
+\f1\fs26 h1\{font-size:32px\}
+\f0\fs24 \
+\
+
+\f1\fs26 h2\{font-size:19px\}
+\f0\fs24 \
+\
+
+\f1\fs26 p,.hint\{color:#aebdd0;line-height:1.5\}
+\f0\fs24 \
+\
+
+\f1\fs26 input,select,textarea\{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #405570;border-radius:10px;background:#0c192a;color:white;font-size:15px\}
+\f0\fs24 \
+\
+
+\f1\fs26 textarea\{min-height:110px\}
+\f0\fs24 \
+\
+
+\f1\fs26 label\{font-size:13px;color:#c5d2e2\}
+\f0\fs24 \
+\
+
+\f1\fs26 .actions\{display:flex;gap:9px;flex-wrap:wrap\}
+\f0\fs24 \
+\
+
+\f1\fs26 .preview\{display:none;width:100%;max-height:300px;object-fit:contain;margin:15px 0;border-radius:12px\}
+\f0\fs24 \
+\
+
+\f1\fs26 .result\{display:flex;justify-content:space-between;background:#0c192a;color:white;border:1px solid #344963;margin:7px 0;width:100%;text-align:left\}
+\f0\fs24 \
+\
+
+\f1\fs26 .price\{font-size:28px;color:#70e1c1;font-weight:bold\}
+\f0\fs24 \
+\
+
+\f1\fs26 .small\{font-size:11px;color:#8da0b7\}
+\f0\fs24 \
+\
+
+\f1\fs26 </style>
+\f0\fs24 \
+\
+
+\f1\fs26 </head>
+\f0\fs24 \
+\
+
+\f1\fs26 <body>
+\f0\fs24 \
+\
+
+\f1\fs26 <main>
+\f0\fs24 \
+\
+
+\f1\fs26 <header>
+\f0\fs24 \
+\
+
+\f1\fs26 <div><div class="logo">\uc0\u8635  LOOP</div><div class="small">YOUR OBJECT. YOUR OPPORTUNITY.</div></div>
+\f0\fs24 \
+\
+
+\f1\fs26 <button id="language">EN</button>
+\f0\fs24 \
+\
+
+\f1\fs26 </header>
+\f0\fs24 \
+\
+
+\f1\fs26 <h1 id="headline">Scopri quanto pu\'f2 valere ci\'f2 che hai.</h1>
+\f0\fs24 \
+\
+
+\f1\fs26 <p id="intro">Fotografa un oggetto, riconoscilo e scopri come dargli una seconda vita.</p>
+\f0\fs24 \
+\
+
+\f1\fs26 <section class="card">
+\f0\fs24 \
+\
+
+\f1\fs26 <h2 id="step1">1. Fotografa il tuo oggetto</h2>
+\f0\fs24 \
+\
+
+\f1\fs26 <input type="file" id="photo" accept="image/*" capture="environment">
+\f0\fs24 \
+\
+
+\f1\fs26 <img id="preview" class="preview" alt="Foto oggetto">
+\f0\fs24 \
+\
+
+\f1\fs26 <button id="recognize">\uc0\u10024  Riconosci oggetto</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <p id="status" aria-live="polite"></p>
+\f0\fs24 \
+\
+
+\f1\fs26 <div id="results"></div>
+\f0\fs24 \
+\
+
+\f1\fs26 </section>
+\f0\fs24 \
+\
+
+\f1\fs26 <section class="card">
+\f0\fs24 \
+\
+
+\f1\fs26 <h2 id="step2">2. Dettagli dell'oggetto</h2>
+\f0\fs24 \
+\
+
+\f1\fs26 <label id="nameLabel">Nome oggetto</label>
+\f0\fs24 \
+\
+
+\f1\fs26 <input id="name" placeholder="Es. bicicletta, telefono, sedia">
+\f0\fs24 \
+\
+
+\f1\fs26 <label id="brandLabel">Marca e modello</label>
+\f0\fs24 \
+\
+
+\f1\fs26 <input id="brand" placeholder="Marca e modello (facoltativo)">
+\f0\fs24 \
+\
+
+\f1\fs26 <label id="conditionLabel">Condizioni</label>
+\f0\fs24 \
+\
+
+\f1\fs26 <select id="condition">
+\f0\fs24 \
+\
+
+\f1\fs26 <option value="excellent">Ottime</option>
+\f0\fs24 \
+\
+
+\f1\fs26 <option value="good" selected>Buone</option>
+\f0\fs24 \
+\
+
+\f1\fs26 <option value="fair">Discrete</option>
+\f0\fs24 \
+\
+
+\f1\fs26 <option value="poor">Da riparare</option>
+\f0\fs24 \
+\
+
+\f1\fs26 </select>
+\f0\fs24 \
+\
+
+\f1\fs26 <label id="originalLabel">Prezzo da nuovo (\'80)</label>
+\f0\fs24 \
+\
+
+\f1\fs26 <input id="original" type="number" min="0" placeholder="Prezzo originale">
+\f0\fs24 \
+\
+
+\f1\fs26 </section>
+\f0\fs24 \
+\
+
+\f1\fs26 <section class="card">
+\f0\fs24 \
+\
+
+\f1\fs26 <h2 id="step3">3. Valutazione indicativa</h2>
+\f0\fs24 \
+\
+
+\f1\fs26 <button id="estimate">Calcola stima</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <div id="valuation"></div>
+\f0\fs24 \
+\
+
+\f1\fs26 <p class="small" id="disclaimer">Stima orientativa basata sul prezzo originale e sulle condizioni. Non \'e8 una quotazione di mercato.</p>
+\f0\fs24 \
+\
+
+\f1\fs26 </section>
+\f0\fs24 \
+\
+
+\f1\fs26 <section class="card">
+\f0\fs24 \
+\
+
+\f1\fs26 <h2 id="step4">4. Crea annuncio</h2>
+\f0\fs24 \
+\
+
+\f1\fs26 <label id="notesLabel">Descrizione aggiuntiva</label>
+\f0\fs24 \
+\
+
+\f1\fs26 <textarea id="notes" placeholder="Accessori, difetti, dettagli..."></textarea>
+\f0\fs24 \
+\
+
+\f1\fs26 <button id="generate">Genera annuncio</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <textarea id="listing" placeholder="Il tuo annuncio apparir\'e0 qui"></textarea>
+\f0\fs24 \
+\
+
+\f1\fs26 <button class="secondary" id="copy">Copia annuncio</button>
+\f0\fs24 \
+\
+
+\f1\fs26 </section>
+\f0\fs24 \
+\
+
+\f1\fs26 <section class="card">
+\f0\fs24 \
+\
+
+\f1\fs26 <h2 id="step5">5. Dai una seconda vita</h2>
+\f0\fs24 \
+\
+
+\f1\fs26 <div class="actions">
+\f0\fs24 \
+\
+
+\f1\fs26 <button class="secondary idea" data-idea="sell">\uc0\u55357 \u56502  Vendi</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <button class="secondary idea" data-idea="repair">\uc0\u55357 \u57056 \u65039  Ripara</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <button class="secondary idea" data-idea="reuse">\uc0\u9851 \u65039  Riutilizza</button>
+\f0\fs24 \
+\
+
+\f1\fs26 <button class="secondary idea" data-idea="give">\uc0\u55356 \u57217  Regala</button>
+\f0\fs24 \
+\
+
+\f1\fs26 </div>
+\f0\fs24 \
+\
+
+\f1\fs26 <p id="advice"></p>
+\f0\fs24 \
+\
+
+\f1\fs26 </section>
+\f0\fs24 \
+\
+
+\f1\fs26 <p class="small">LOOP Prototype 6</p>
+\f0\fs24 \
+\
+
+\f1\fs26 </main>
+\f0\fs24 \
+\
+
+\f1\fs26 <script type="module">
+\f0\fs24 \
+\
+
+\f1\fs26 import \{pipeline,env\} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+\f0\fs24 \
+\
+
+\f1\fs26 env.allowLocalModels=false;
+\f0\fs24 \
+\
+
+\f1\fs26 let classifier=null;
+\f0\fs24 \
+\
+
+\f1\fs26 let currentLanguage='it';
+\f0\fs24 \
+\
+
+\f1\fs26 const $=id=>document.getElementById(id);
+\f0\fs24 \
+\
+
+\f1\fs26 let translations=\{
+\f0\fs24 \
+\
+
+\f1\fs26 it:\{
+\f0\fs24 \
+\
+
+\f1\fs26 headline:'Scopri quanto pu\'f2 valere ci\'f2 che hai.',
+\f0\fs24 \
+\
+
+\f1\fs26 intro:'Fotografa un oggetto, riconoscilo e scopri come dargli una seconda vita.',
+\f0\fs24 \
+\
+
+\f1\fs26 step1:'1. Fotografa il tuo oggetto',step2:"2. Dettagli dell'oggetto",
+\f0\fs24 \
+\
+
+\f1\fs26 step3:'3. Valutazione indicativa',step4:'4. Crea annuncio',step5:'5. Dai una seconda vita',
+\f0\fs24 \
+\
+
+\f1\fs26 nameLabel:'Nome oggetto',brandLabel:'Marca e modello',conditionLabel:'Condizioni',
+\f0\fs24 \
+\
+
+\f1\fs26 originalLabel:'Prezzo da nuovo (\'80)',notesLabel:'Descrizione aggiuntiva',
+\f0\fs24 \
+\
+
+\f1\fs26 recognize:'\uc0\u10024  Riconosci oggetto',estimate:'Calcola stima',generate:'Genera annuncio',
+\f0\fs24 \
+\
+
+\f1\fs26 disclaimer:'Stima orientativa basata sul prezzo originale e sulle condizioni. Non \'e8 una quotazione di mercato.',
+\f0\fs24 \
+\
+
+\f1\fs26 loading:'Caricamento modello AI: la prima volta pu\'f2 richiedere qualche minuto.',
+\f0\fs24 \
+\
+
+\f1\fs26 analyzing:'Analisi della fotografia in corso...',done:'Analisi completata. Controlla il risultato.',
+\f0\fs24 \
+\
+
+\f1\fs26 error:'Errore durante il riconoscimento. Controlla la connessione.',
+\f0\fs24 \
+\
+
+\f1\fs26 needPhoto:'Prima seleziona una fotografia.',needName:'Inserisci il nome dell\'92oggetto.',
+\f0\fs24 \
+\
+
+\f1\fs26 needPrice:'Inserisci un prezzo originale valido.',suggestions:'Possibili riconoscimenti (seleziona quello corretto)',
+\f0\fs24 \
+\
+
+\f1\fs26 excellent:'Ottime',good:'Buone',fair:'Discrete',poor:'Da riparare',
+\f0\fs24 \
+\
+
+\f1\fs26 range:'Valore indicativo',ideal:'Prezzo suggerito',
+\f0\fs24 \
+\
+
+\f1\fs26 sell:'Confronta annunci simili e prepara una descrizione chiara prima di vendere.',
+\f0\fs24 \
+\
+
+\f1\fs26 repair:'Confronta il costo della riparazione con il valore dell\'92oggetto funzionante.',
+\f0\fs24 \
+\
+
+\f1\fs26 reuse:'Valuta un nuovo utilizzo pratico o creativo.',
+\f0\fs24 \
+\
+
+\f1\fs26 give:'Puoi regalarlo o donarlo se \'e8 ancora utilizzabile.',
+\f0\fs24 \
+\
+
+\f1\fs26 copied:'Annuncio copiato.'
+\f0\fs24 \
+\
+
+\f1\fs26 \},
+\f0\fs24 \
+\
+
+\f1\fs26 en:\{
+\f0\fs24 \
+\
+
+\f1\fs26 headline:'Discover what your item could be worth.',
+\f0\fs24 \
+\
+
+\f1\fs26 intro:'Take a photo, identify an item and discover ways to give it a second life.',
+\f0\fs24 \
+\
+
+\f1\fs26 step1:'1. Photograph your item',step2:'2. Item details',
+\f0\fs24 \
+\
+
+\f1\fs26 step3:'3. Indicative valuation',step4:'4. Create listing',step5:'5. Give it a second life',
+\f0\fs24 \
+\
+
+\f1\fs26 nameLabel:'Item name',brandLabel:'Brand and model',conditionLabel:'Condition',
+\f0\fs24 \
+\
+
+\f1\fs26 originalLabel:'Original price (\'80)',notesLabel:'Additional description',
+\f0\fs24 \
+\
+
+\f1\fs26 recognize:'\uc0\u10024  Recognize item',estimate:'Calculate estimate',generate:'Generate listing',
+\f0\fs24 \
+\
+
+\f1\fs26 disclaimer:'Indicative estimate based on original price and condition. Not a market valuation.',
+\f0\fs24 \
+\
+
+\f1\fs26 loading:'Loading AI model. The first run may take a few minutes.',
+\f0\fs24 \
+\
+
+\f1\fs26 analyzing:'Analyzing photograph...',done:'Analysis complete. Check the result.',
+\f0\fs24 \
+\
+
+\f1\fs26 error:'Recognition error. Check your connection.',
+\f0\fs24 \
+\
+
+\f1\fs26 needPhoto:'Select a photo first.',needName:'Enter the item name.',
+\f0\fs24 \
+\
+
+\f1\fs26 needPrice:'Enter a valid original price.',suggestions:'Possible matches (select the correct one)',
+\f0\fs24 \
+\
+
+\f1\fs26 excellent:'Excellent',good:'Good',fair:'Fair',poor:'Needs repair',
+\f0\fs24 \
+\
+
+\f1\fs26 range:'Indicative value',ideal:'Suggested price',
+\f0\fs24 \
+\
+
+\f1\fs26 sell:'Compare similar listings and prepare a clear description before selling.',
+\f0\fs24 \
+\
+
+\f1\fs26 repair:'Compare repair costs with the value of the working item.',
+\f0\fs24 \
+\
+
+\f1\fs26 reuse:'Consider a practical or creative new use.',
+\f0\fs24 \
+\
+
+\f1\fs26 give:'Give it away or donate it if it is still usable.',
+\f0\fs24 \
+\
+
+\f1\fs26 copied:'Listing copied.'
+\f0\fs24 \
+\
+
+\f1\fs26 \}
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 function t(k)\{return translations[currentLanguage][k]||k\}
+\f0\fs24 \
+\
+
+\f1\fs26 function translate()\{
+\f0\fs24 \
+\
+
+\f1\fs26 let ids=['headline','intro','step1','step2','step3','step4','step5','nameLabel','brandLabel','conditionLabel','originalLabel','notesLabel','recognize','estimate','generate','disclaimer'];
+\f0\fs24 \
+\
+
+\f1\fs26 ids.forEach(id=>$(id).textContent=t(id));
+\f0\fs24 \
+\
+
+\f1\fs26 $('language').textContent=currentLanguage==='it'?'EN':'IT';
+\f0\fs24 \
+\
+
+\f1\fs26 let opts=[['excellent','excellent'],['good','good'],['fair','fair'],['poor','poor']];
+\f0\fs24 \
+\
+
+\f1\fs26 [...$('condition').options].forEach((o,i)=>o.textContent=t(opts[i][0]));
+\f0\fs24 \
+\
+
+\f1\fs26 \}
+\f0\fs24 \
+\
+
+\f1\fs26 $('language').onclick=()=>\{currentLanguage=currentLanguage==='it'?'en':'it';translate()\};
+\f0\fs24 \
+\
+
+\f1\fs26 $('photo').onchange=()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 let f=$('photo').files[0];
+\f0\fs24 \
+\
+
+\f1\fs26 if(!f)return;
+\f0\fs24 \
+\
+
+\f1\fs26 $('preview').src=URL.createObjectURL(f);
+\f0\fs24 \
+\
+
+\f1\fs26 $('preview').style.display='block';
+\f0\fs24 \
+\
+
+\f1\fs26 $('status').textContent='';
+\f0\fs24 \
+\
+
+\f1\fs26 $('results').innerHTML='';
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 async function getModel()\{
+\f0\fs24 \
+\
+
+\f1\fs26 if(!classifier)\{
+\f0\fs24 \
+\
+
+\f1\fs26 $('status').textContent=t('loading');
+\f0\fs24 \
+\
+
+\f1\fs26 classifier=await pipeline('image-classification','Xenova/mobilevit-small');
+\f0\fs24 \
+\
+
+\f1\fs26 \}
+\f0\fs24 \
+\
+
+\f1\fs26 return classifier;
+\f0\fs24 \
+\
+
+\f1\fs26 \}
+\f0\fs24 \
+\
+
+\f1\fs26 $('recognize').onclick=async()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 let f=$('photo').files[0];
+\f0\fs24 \
+\
+
+\f1\fs26 if(!f)\{$('status').textContent=t('needPhoto');return\}
+\f0\fs24 \
+\
+
+\f1\fs26 $('recognize').disabled=true;
+\f0\fs24 \
+\
+
+\f1\fs26 try\{
+\f0\fs24 \
+\
+
+\f1\fs26 $('status').textContent=t('analyzing');
+\f0\fs24 \
+\
+
+\f1\fs26 let model=await getModel();
+\f0\fs24 \
+\
+
+\f1\fs26 let results=await model($('preview'),\{top_k:5\});
+\f0\fs24 \
+\
+
+\f1\fs26 $('results').innerHTML='';
+\f0\fs24 \
+\
+
+\f1\fs26 let heading=document.createElement('p');
+\f0\fs24 \
+\
+
+\f1\fs26 heading.textContent=t('suggestions');
+\f0\fs24 \
+\
+
+\f1\fs26 $('results').appendChild(heading);
+\f0\fs24 \
+\
+
+\f1\fs26 results.forEach((r,i)=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 let b=document.createElement('button');
+\f0\fs24 \
+\
+
+\f1\fs26 b.className='result';
+\f0\fs24 \
+\
+
+\f1\fs26 b.innerHTML='<span></span><b></b>';
+\f0\fs24 \
+\
+
+\f1\fs26 b.children[0].textContent=r.label.split(',')[0];
+\f0\fs24 \
+\
+
+\f1\fs26 b.children[1].textContent=Math.round(r.score*100)+'%';
+\f0\fs24 \
+\
+
+\f1\fs26 b.onclick=()=>$('name').value=r.label.split(',')[0];
+\f0\fs24 \
+\
+
+\f1\fs26 $('results').appendChild(b);
+\f0\fs24 \
+\
+
+\f1\fs26 if(i===0&&!$('name').value)$('name').value=r.label.split(',')[0];
+\f0\fs24 \
+\
+
+\f1\fs26 \});
+\f0\fs24 \
+\
+
+\f1\fs26 $('status').textContent=t('done');
+\f0\fs24 \
+\
+
+\f1\fs26 \}catch(e)\{
+\f0\fs24 \
+\
+
+\f1\fs26 console.error(e);
+\f0\fs24 \
+\
+
+\f1\fs26 $('status').textContent=t('error');
+\f0\fs24 \
+\
+
+\f1\fs26 \}
+\f0\fs24 \
+\
+
+\f1\fs26 $('recognize').disabled=false;
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 $('estimate').onclick=()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 let p=Number($('original').value);
+\f0\fs24 \
+\
+
+\f1\fs26 if(!(p>0))\{$('valuation').textContent=t('needPrice');return\}
+\f0\fs24 \
+\
+
+\f1\fs26 let rates=\{excellent:[.55,.75,.68],good:[.35,.55,.45],fair:[.2,.35,.27],poor:[.05,.2,.1]\};
+\f0\fs24 \
+\
+
+\f1\fs26 let [lo,hi,mid]=rates[$('condition').value];
+\f0\fs24 \
+\
+
+\f1\fs26 let money=n=>new Intl.NumberFormat(currentLanguage==='it'?'it-IT':'en-GB',\{style:'currency',currency:'EUR',maximumFractionDigits:0\}).format(n);
+\f0\fs24 \
+\
+
+\f1\fs26 $('valuation').innerHTML='<div class="price">'+money(p*mid)+'</div><p>'+t('range')+': '+money(p*lo)+' \'96 '+money(p*hi)+'</p><p>'+t('ideal')+': '+money(p*mid)+'</p>';
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 $('generate').onclick=()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 let n=$('name').value.trim();
+\f0\fs24 \
+\
+
+\f1\fs26 if(!n)\{$('listing').value=t('needName');return\}
+\f0\fs24 \
+\
+
+\f1\fs26 let b=$('brand').value.trim();
+\f0\fs24 \
+\
+
+\f1\fs26 let c=t($('condition').value);
+\f0\fs24 \
+\
+
+\f1\fs26 let notes=$('notes').value.trim();
+\f0\fs24 \
+\
+
+\f1\fs26 $('listing').value=currentLanguage==='it'
+\f0\fs24 \
+\
+
+\f1\fs26 ?'Vendo '+n+(b?' - '+b:'')+'. Condizioni: '+c+'. '+(notes?'Dettagli: '+notes+'. ':'')+'Contattami per informazioni.'
+\f0\fs24 \
+\
+
+\f1\fs26 :'For sale: '+n+(b?' - '+b:'')+'. Condition: '+c+'. '+(notes?'Details: '+notes+'. ':'')+'Contact me for more information.';
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 $('copy').onclick=async()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 if(!$('listing').value)return;
+\f0\fs24 \
+\
+
+\f1\fs26 try\{await navigator.clipboard.writeText($('listing').value);$('status').textContent=t('copied')\}
+\f0\fs24 \
+\
+
+\f1\fs26 catch(e)\{$('listing').select();document.execCommand('copy');\}
+\f0\fs24 \
+\
+
+\f1\fs26 \};
+\f0\fs24 \
+\
+
+\f1\fs26 document.querySelectorAll('.idea').forEach(b=>b.onclick=()=>\{
+\f0\fs24 \
+\
+
+\f1\fs26 $('advice').textContent=t(b.dataset.idea);
+\f0\fs24 \
+\
+
+\f1\fs26 \});
+\f0\fs24 \
+\
+
+\f1\fs26 translate();
+\f0\fs24 \
+\
+
+\f1\fs26 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>\{\});
+\f0\fs24 \
+\
+
+\f1\fs26 </script>
+\f0\fs24 \
+\
+
+\f1\fs26 </body>
+\f0\fs24 \
+\
+
+\f1\fs26 </html>}
