@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="LOOP: scopri il valore nascosto dei tuoi oggetti.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LOOP — Your object. Your opportunity.</title>
+<style>
+:root{--bg:#0e1511;--panel:#17211b;--panel2:#1d2a22;--line:#2c3b31;--text:#f4f7f3;--muted:#a6b4a9;--green:#b7f36b;--green2:#8fce49;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#263b2b 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:520px;min-height:100vh;margin:auto;padding:20px 18px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 34px}.brand{font-size:27px;font-weight:850;letter-spacing:5px}.tag{font-size:10px;letter-spacing:1.6px;color:var(--muted);margin-top:2px}.lang{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-weight:700}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,9vw,48px);line-height:1.02;letter-spacing:-1.8px;margin:12px 0}.hero p{color:var(--muted);max-width:390px;margin:0 0 24px}
+.scan{background:linear-gradient(135deg,#b7f36b,#8dcf49);color:#142016;border:0;border-radius:20px;padding:17px 20px;width:100%;font-weight:850;font-size:16px;display:flex;justify-content:center;gap:10px;align-items:center;box-shadow:0 10px 35px #8fce4922}
+.secondary{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:15px;padding:12px 15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:30px 0 13px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px 15px;min-height:118px;text-align:left;color:var(--text)}.tile .ico{font-size:24px;display:block;margin-bottom:12px}.tile strong{display:block;font-size:15px}.tile small{color:var(--muted);display:block;margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px}.muted{color:var(--muted)}.hidden{display:none!important}
+#preview{width:100%;max-height:250px;object-fit:cover;border-radius:16px;margin-top:12px}label{font-size:13px;font-weight:700;display:block;margin:14px 0 7px}input[type=text],textarea{width:100%;background:#0e1711;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:13px;outline:none}textarea{min-height:75px;resize:vertical}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.action{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 10px;text-align:left}.action.selected{border-color:var(--green);background:#253720}.action b{display:block}.action small{color:var(--muted)}
+.result{border-left:3px solid var(--green);padding:12px 14px;background:#1a281d;border-radius:0 13px 13px 0;margin-top:15px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#101713ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px max(18px,calc((100vw - 484px)/2)) calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.bottom button{background:none;border:0;color:var(--muted);font-size:11px}.bottom button span{display:block;font-size:19px;margin-bottom:2px}
+.notice{font-size:11px;color:var(--muted);margin-top:18px;text-align:center}.back{background:none;border:0;color:var(--green);padding:0;margin:0 0 18px;font-weight:700}
+@media(min-width:600px){.app{padding-top:32px}.bottom{border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div><div class="brand">LOOP<span style="color:var(--green)">.</span></div><div class="tag">YOUR OBJECT. YOUR OPPORTUNITY.</div></div>
+ <button class="lang" id="langBtn" aria-label="Change language">EN</button>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">DAI UNA SECONDA VITA AL VALORE</div>
+  <h1 data-i18n="headline">E se quello che hai<br>valesse di più?</h1>
+  <p data-i18n="subhead">Fotografa un oggetto e scopri nuove possibilità per venderlo, ripararlo o riutilizzarlo.</p>
+  <button class="scan" id="startScan"><span>＋</span><span data-i18n="scan">SCOPRI IL VALORE DI UN OGGETTO</span></button>
+ </section>
+ <div class="section-title"><h2 data-i18n="explore">Cosa vuoi fare?</h2><span data-i18n="choose">SCEGLI UN PERCORSO</span></div>
+ <div class="grid">
+  <button class="tile" data-path="sell"><span class="ico">↗</span><strong data-i18n="sell">Venderlo</strong><small data-i18n="sellSub">Scopri il suo potenziale</small></button>
+  <button class="tile" data-path="repair"><span class="ico">⌁</span><strong data-i18n="repair">Ripararlo</strong><small data-i18n="repairSub">Valuta se conviene</small></button>
+  <button class="tile" data-path="reuse"><span class="ico">⟳</span><strong data-i18n="reuse">Riutilizzarlo</strong><small data-i18n="reuseSub">Trova una nuova idea</small></button>
+  <button class="tile" data-path="give"><span class="ico">♡</span><strong data-i18n="give">Regalarlo</strong><small data-i18n="giveSub">Dagli una seconda vita</small></button>
+ </div>
+ <div class="card"><div class="eyebrow" data-i18n="mission">LA MISSIONE LOOP</div><h2 style="margin:8px 0" data-i18n="missionTitle">Meno sprechi. Più opportunità.</h2><p class="muted" style="margin:0" data-i18n="missionText">Ogni oggetto può nascondere un valore: economico, pratico o umano.</p></div>
+ <p class="notice" data-i18n="prototypeNote">Prototipo dimostrativo. Le valutazioni automatiche e i servizi esterni non sono ancora collegati.</p>
+</main>
+
+<section id="scanner" class="hidden">
+ <button class="back" id="backHome" data-i18n="back">← Torna alla home</button>
+ <div class="eyebrow" data-i18n="stepOne">PASSAGGIO 1 DI 2</div>
+ <h1 style="font-size:34px;margin:9px 0" data-i18n="scanTitle">Partiamo dal tuo oggetto.</h1>
+ <p class="muted" data-i18n="scanDesc">Scatta una foto oppure scegli un'immagine dalla galleria.</p>
+ <label class="scan" for="photo" style="display:flex;cursor:pointer"><span>＋</span><span data-i18n="takePhoto">SCATTA / SCEGLI FOTO</span></label>
+ <input id="photo" type="file" accept="image/*" capture="environment" class="hidden">
+ <img id="preview" class="hidden" alt="Anteprima dell'oggetto">
+ <label for="objectName" data-i18n="objectLabel">Come si chiama l'oggetto?</label>
+ <input id="objectName" type="text" data-placeholder="objectPlaceholder" placeholder="Es. smartphone, bicicletta, sedia...">
+ <label for="condition" data-i18n="conditionLabel">In che condizioni è?</label>
+ <div class="actions" id="conditions">
+  <button class="action selected" data-condition="good"><b data-i18n="good">Buone</b><small data-i18n="goodSub">Funziona bene</small></button>
+  <button class="action" data-condition="used"><b data-i18n="used">Usate</b><small data-i18n="usedSub">Segni di utilizzo</small></button>
+  <button class="action" data-condition="broken"><b data-i18n="broken">Da riparare</b><small data-i18n="brokenSub">Non funziona bene</small></button>
+  <button class="action" data-condition="unknown"><b data-i18n="unknown">Non so</b><small data-i18n="unknownSub">Da verificare</small></button>
+ </div>
+ <label data-i18n="pathLabel">Cosa vorresti farne?</label>
+ <div class="actions" id="paths">
+  <button class="action selected" data-path="sell">↗ <b data-i18n="sell">Venderlo</b></button>
+  <button class="action" data-path="repair">⌁ <b data-i18n="repair">Ripararlo</b></button>
+  <button class="action" data-path="reuse">⟳ <b data-i18n="reuse">Riutilizzarlo</b></button>
+  <button class="action" data-path="give">♡ <b data-i18n="give">Regalarlo</b></button>
+ </div>
+ <label for="notes" data-i18n="notesLabel">Dettagli aggiuntivi (facoltativi)</label>
+ <textarea id="notes" data-placeholder="notesPlaceholder" placeholder="Marca, modello, difetti, dimensioni..."></textarea>
+ <button class="scan" id="analyze" style="margin-top:17px" data-i18n="analyze">CREA LA MIA SCHEDA LOOP</button>
+</section>
+
+<section id="resultPage" class="hidden">
+ <button class="back" id="backScanner" data-i18n="backEdit">← Modifica oggetto</button>
+ <div class="eyebrow" data-i18n="yourLoop">LA TUA SCHEDA LOOP</div>
+ <h1 style="font-size:34px;margin:9px 0" id="resultName">Il tuo oggetto</h1>
+ <img id="resultPhoto" class="hidden" alt="Oggetto selezionato" style="width:100%;max-height:220px;object-fit:cover;border-radius:16px">
+ <div class="result"><strong data-i18n="nextStep">Il prossimo passo</strong><p id="resultAdvice" style="margin:5px 0 0"></p></div>
+ <div class="card"><strong data-i18n="checklist">Cosa fare adesso</strong><ol id="resultList" class="muted" style="padding-left:20px"></ol></div>
+ <p class="notice" data-i18n="honest">Questa è una guida iniziale basata sui dati inseriti, non una stima di mercato né una diagnosi tecnica.</p>
+ <button class="scan" id="newObject" style="margin-top:18px" data-i18n="newObject">ANALIZZA UN ALTRO OGGETTO</button>
+</section>
+</div>
+<nav class="bottom">
+ <button id="navHome"><span>⌂</span><b data-i18n="homeNav">Home</b></button>
+ <button id="navScan"><span>◎</span><b data-i18n="scanNav">Scansiona</b></button>
+ <button id="navAbout"><span>✳</span><b data-i18n="aboutNav">Progetto</b></button>
+</nav>
+<script>
+const copy={
+it:{eyebrow:"DAI UNA SECONDA VITA AL VALORE",headline:"E se quello che hai<br>valesse di più?",subhead:"Fotografa un oggetto e scopri nuove possibilità per venderlo, ripararlo o riutilizzarlo.",scan:"SCOPRI IL VALORE DI UN OGGETTO",explore:"Cosa vuoi fare?",choose:"SCEGLI UN PERCORSO",sell:"Venderlo",sellSub:"Scopri il suo potenziale",repair:"Ripararlo",repairSub:"Valuta se conviene",reuse:"Riutilizzarlo",reuseSub:"Trova una nuova idea",give:"Regalarlo",giveSub:"Dagli una seconda vita",mission:"LA MISSIONE LOOP",missionTitle:"Meno sprechi. Più opportunità.",missionText:"Ogni oggetto può nascondere un valore: economico, pratico o umano.",prototypeNote:"Prototipo dimostrativo. Le valutazioni automatiche e i servizi esterni non sono ancora collegati.",back:"← Torna alla home",stepOne:"PASSAGGIO 1 DI 2",scanTitle:"Partiamo dal tuo oggetto.",scanDesc:"Scatta una foto oppure scegli un'immagine dalla galleria.",takePhoto:"SCATTA / SCEGLI FOTO",objectLabel:"Come si chiama l'oggetto?",objectPlaceholder:"Es. smartphone, bicicletta, sedia...",conditionLabel:"In che condizioni è?",good:"Buone",goodSub:"Funziona bene",used:"Usate",usedSub:"Segni di utilizzo",broken:"Da riparare",brokenSub:"Non funziona bene",unknown:"Non so",unknownSub:"Da verificare",pathLabel:"Cosa vorresti farne?",notesLabel:"Dettagli aggiuntivi (facoltativi)",notesPlaceholder:"Marca, modello, difetti, dimensioni...",analyze:"CREA LA MIA SCHEDA LOOP",backEdit:"← Modifica oggetto",yourLoop:"LA TUA SCHEDA LOOP",nextStep:"Il prossimo passo",checklist:"Cosa fare adesso",honest:"Questa è una guida iniziale basata sui dati inseriti, non una stima di mercato né una diagnosi tecnica.",newObject:"ANALIZZA UN ALTRO OGGETTO",homeNav:"Home",scanNav:"Scansiona",aboutNav:"Progetto",noName:"Inserisci il nome dell'oggetto per continuare.",defaultName:"Il tuo oggetto",advice:{sell:"Prepara una descrizione chiara, fotografa bene i dettagli e confronta oggetti simili prima di fissare un prezzo.",repair:"Identifica il problema e chiedi un preventivo prima di acquistare ricambi. Confronta il costo della riparazione con il valore dell'oggetto.",reuse:"Pensa a un nuovo utilizzo pratico. Verifica materiali, dimensioni e sicurezza prima di modificarlo.",give:"Descrivi con sincerità condizioni e caratteristiche. Cerca una persona o un'organizzazione a cui possa essere utile."},steps:["Controlla marca, modello e caratteristiche.","Scatta foto nitide da più angolazioni.","Annota eventuali difetti e accessori inclusi."]},
+en:{eyebrow:"GIVE VALUE A SECOND LIFE",headline:"What if what you own<br>was worth more?",subhead:"Take a photo of an item and explore ways to sell, repair or reuse it.",scan:"DISCOVER AN ITEM'S VALUE",explore:"What would you like to do?",choose:"CHOOSE A PATH",sell:"Sell it",sellSub:"Discover its potential",repair:"Repair it",repairSub:"See if it's worth it",reuse:"Reuse it",reuseSub:"Find a new purpose",give:"Give it away",giveSub:"Give it a second life",mission:"THE LOOP MISSION",missionTitle:"Less waste. More opportunity.",missionText:"Every item can hold value: financial, practical or human.",prototypeNote:"Demo prototype. Automatic valuations and external services are not connected yet.",back:"← Back home",stepOne:"STEP 1 OF 2",scanTitle:"Let's start with your item.",scanDesc:"Take a photo or choose an image from your gallery.",takePhoto:"TAKE / CHOOSE PHOTO",objectLabel:"What is the item called?",objectPlaceholder:"E.g. smartphone, bicycle, chair...",conditionLabel:"What condition is it in?",good:"Good",goodSub:"Works well",used:"Used",usedSub:"Signs of use",broken:"Needs repair",brokenSub:"Not working properly",unknown:"Not sure",unknownSub:"Needs checking",pathLabel:"What would you like to do with it?",notesLabel:"Additional details (optional)",notesPlaceholder:"Brand, model, defects, dimensions...",analyze:"CREATE MY LOOP CARD",backEdit:"← Edit item",yourLoop:"YOUR LOOP CARD",nextStep:"Your next step",checklist:"What to do next",honest:"This is an initial guide based on your input, not a market valuation or technical diagnosis.",newObject:"ANALYZE ANOTHER ITEM",homeNav:"Home",scanNav:"Scan",aboutNav:"About",noName:"Enter the item name to continue.",defaultName:"Your item",advice:{sell:"Write a clear description, photograph the details and compare similar items before setting a price.",repair:"Identify the problem and get a quote before buying parts. Compare repair cost with the item's value.",reuse:"Think of a practical new use. Check materials, dimensions and safety before modifying it.",give:"Describe its condition and features honestly. Find someone or an organization that could use it."},steps:["Check the brand, model and features.","Take clear photos from several angles.","Note any defects and included accessories."]}
+};
+let lang="it",condition="good",path="sell",photoData="";
+const $=id=>document.getElementById(id);
+function t(key){return copy[lang][key]||key}
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(copy[lang][k])el.innerHTML=copy[lang][k]});document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=copy[lang][el.dataset.placeholder]);$("langBtn").textContent=lang==="it"?"EN":"IT"}
+function show(page){["home","scanner","resultPage"].forEach(p=>$(p).classList.toggle("hidden",p!==page));window.scrollTo({top:0,behavior:"smooth"})}
+function selectButtons(container,attr,value){document.querySelectorAll(`#${container} [${attr}]`).forEach(b=>b.classList.toggle("selected",b.getAttribute(attr)===value))}
+$("langBtn").onclick=()=>{lang=lang==="it"?"en":"it";setLang()};
+$("startScan").onclick=()=>show("scanner");$("navScan").onclick=()=>show("scanner");$("navHome").onclick=()=>show("home");$("backHome").onclick=()=>show("home");$("backScanner").onclick=()=>show("scanner");$("newObject").onclick=()=>{reset();show("scanner")};
+document.querySelectorAll("[data-path]").forEach(b=>b.addEventListener("click",()=>{path=b.dataset.path;selectButtons("paths","data-path",path);if(b.closest("#home"))show("scanner")}));
+document.querySelectorAll("[data-condition]").forEach(b=>b.onclick=()=>{condition=b.dataset.condition;selectButtons("conditions","data-condition",condition)});
+$("photo").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photoData=r.result;$("preview").src=photoData;$("preview").classList.remove("hidden")};r.readAsDataURL(f)};
+$("analyze").onclick=()=>{
+ const name=$("objectName").value.trim();if(!name){alert(t("noName"));$("objectName").focus();return}
+ $("resultName").textContent=name;$("resultAdvice").textContent=copy[lang].advice[path];
+ $("resultList").innerHTML="";copy[lang].steps.forEach(s=>{let li=document.createElement("li");li.textContent=s;$("resultList").appendChild(li)});
+ if(photoData){$("resultPhoto").src=photoData;$("resultPhoto").classList.remove("hidden")}else $("resultPhoto").classList.add("hidden");
+ show("resultPage")
+};
+$("navAbout").onclick=()=>alert(lang==="it"?"LOOP è un prototipo in fase di sviluppo. Il tuo feedback ci aiuterà a migliorarlo.":"LOOP is an early prototype. Your feedback will help us improve it.");
+function reset(){$("objectName").value="";$("notes").value="";$("photo").value="";$("preview").classList.add("hidden");photoData="";condition="good";path="sell";selectButtons("conditions","data-condition",condition);selectButtons("paths","data-path",path)}
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+setLang();
+</script>
+</body></html>
