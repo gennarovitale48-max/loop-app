@@ -1,9 +1,0 @@
-{
-  "name": "LOOP — Your object. Your opportunity.",
-  "short_name": "LOOP",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0e1511",
-  "theme_color": "#101713",
-  "description": "Scopri nuove possibilità per i tuoi oggetti."
-}
